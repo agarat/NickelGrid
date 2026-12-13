@@ -17,5 +17,6 @@ bool recentlyDownloaded(const QString &contentId) {
     if (!file.isFile())
         return false;
     qint64 days = file.lastModified().daysTo(QDateTime::currentDateTime());
-    return days >= 0 && days <= NEW_DAYS;
+    // After a restart the Kobo reads FAT dates as UTC, so a new file can look dated tomorrow
+    return days >= -1 && days <= NEW_DAYS;
 }

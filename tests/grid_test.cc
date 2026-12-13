@@ -1,9 +1,12 @@
 // Runs the real cell, view and text code on a PC with stand-ins for Nickel's widgets
 #include <QtWidgets>
 
+#include <utime.h>
+
 #include "cell.h"
 #include "mode.h"
 #include "nickel.h"
+#include "recent.h"
 #include "text.h"
 
 static int failures = 0;
@@ -89,6 +92,28 @@ static void testTexts() {
     CHECK(Text::newBook() == "New");
 }
 
+static bool isNewWithAge(int hours) {
+    QString path = NICKELGRID_DIR "/book ñ.epub";
+    QFile file(path);
+    file.open(QIODevice::WriteOnly);
+    file.close();
+    time_t when = time(nullptr) - hours * 3600;
+    utimbuf times = {when, when};
+    utime(QFile::encodeName(path).constData(), &times);
+    return recentlyDownloaded(QUrl::fromLocalFile(path).toString());
+}
+
+static void testNewBooks() {
+    CHECK(isNewWithAge(0));
+    CHECK(isNewWithAge(29 * 24));
+    CHECK(!isNewWithAge(40 * 24));
+    // After a restart the Kobo reads FAT dates as UTC: a book that just arrived can be hours in the future
+    CHECK(isNewWithAge(-24));
+    CHECK(!isNewWithAge(-3 * 24));
+    CHECK(!recentlyDownloaded(""));
+    CHECK(!recentlyDownloaded("file:///missing.epub"));
+}
+
 static QSize coverOn(const QSize &screen, int cells) {
     testScreen = screen;
     QWidget page;
@@ -120,6 +145,7 @@ int main(int argc, char **argv) {
     testMenu();
     testTexts();
     testSizes();
+    testNewBooks();
     fprintf(stderr, failures ? "%d checks failed\n" : "all checks passed\n", failures);
     return failures ? 1 : 0;
 }
