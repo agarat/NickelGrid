@@ -4,7 +4,7 @@ Bigger covers in the Kobo library, with reading progress drawn on top of them.
 
 ![Original view, 6 large covers and 12 covers](docs/views.png)
 
-*Left to right: Kobo's original view, 6 large covers, 12 covers. Illustration made with the mod's own drawing code and placeholder covers; it is not a device screenshot.*
+*Screenshots from a Kobo Clara BW, with made-up covers. Left to right: Kobo's original view, 6 large covers, 12 covers.*
 
 > [!WARNING]
 > **Beta.** It has only been used on a Kobo Clara BW with firmware 4.46.23852. If you try it on another model, please open an issue and say how it went, ideally with a screenshot.
@@ -39,6 +39,8 @@ The texts the mod adds to the library are in English or Spanish, following the K
 ## Change the view
 
 In My Books, open NickelMenu's menu in the filter bar and choose **6 large covers**, **12 covers** or **Original view**. No restart needed.
+
+<img src="docs/menu.png" width="266" alt="Menu with the three views">
 
 The menu is in `.adds/nm/nickelgrid`. You can translate or rename the labels there, but updating NickelGrid overwrites that file.
 
