@@ -33,7 +33,7 @@ The texts the mod adds to the library are in English or Spanish, following the K
 ## Install
 
 1. Optional, but **required to change views**: install [NickelMenu](https://pgaskin.net/NickelMenu/). Without it you get the 6 large covers.
-2. Connect the Kobo by USB and copy `KoboRoot.tgz` to its hidden `.kobo` folder.
+2. Download `KoboRoot.tgz` from the [releases page](../../releases), connect the Kobo by USB and copy it to the hidden `.kobo` folder.
 3. Eject it and wait for it to restart.
 
 ## Change the view
