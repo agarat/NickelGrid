@@ -1,9 +1,9 @@
 # NickelGrid: choose the library view from the "..." menu in My Books. Needs NickelMenu.
-# You can rename the labels, but updating NickelGrid overwrites this file.
+# You can rename the labels (&nbsp; is a space), but updating NickelGrid overwrites this file.
 
-menu_item:library:6 large covers:cmd_output:800:quiet:echo large > /mnt/onboard/.adds/NickelGrid/view
+menu_item:library:<table cellspacing="0" cellpadding="0"><tr><td valign="middle"><img src="/mnt/onboard/.adds/NickelGrid/icons/large.png"></td><td valign="middle"><span style="font-style&#58;normal">&nbsp;&nbsp;6&nbsp;large&nbsp;covers</span></td></tr></table>:cmd_output:800:quiet:echo large > /mnt/onboard/.adds/NickelGrid/view
 chain_success:nickel_open:library:library
-menu_item:library:12 covers:cmd_output:800:quiet:echo compact > /mnt/onboard/.adds/NickelGrid/view
+menu_item:library:<table cellspacing="0" cellpadding="0"><tr><td valign="middle"><img src="/mnt/onboard/.adds/NickelGrid/icons/compact.png"></td><td valign="middle"><span style="font-style&#58;normal">&nbsp;&nbsp;12&nbsp;covers</span></td></tr></table>:cmd_output:800:quiet:echo compact > /mnt/onboard/.adds/NickelGrid/view
 chain_success:nickel_open:library:library
-menu_item:library:Original view:cmd_output:800:quiet:echo original > /mnt/onboard/.adds/NickelGrid/view
+menu_item:library:<table cellspacing="0" cellpadding="0"><tr><td valign="middle"><img src="/mnt/onboard/.adds/NickelGrid/icons/original.png"></td><td valign="middle"><span style="font-style&#58;normal">&nbsp;&nbsp;Original&nbsp;view</span></td></tr></table>:cmd_output:800:quiet:echo original > /mnt/onboard/.adds/NickelGrid/view
 chain_success:nickel_open:library:library

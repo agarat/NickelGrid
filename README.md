@@ -65,4 +65,6 @@ docker run --rm -u $(id -u):$(id -g) -v "$PWD:$PWD" -w "$PWD" ghcr.io/pgaskin/ni
 
 [MIT](LICENSE). Built on [NickelHook](https://github.com/pgaskin/NickelHook) by Patrick Gaskin, also MIT and included in `NickelHook/`. That copy of `nh.c` has one change: if another mod has already hooked the same function, both hooks run.
 
+Menu icons from [Lucide](https://lucide.dev), [ISC](res/lucide-license.txt).
+
 Not affiliated with Rakuten Kobo.

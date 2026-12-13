@@ -41,8 +41,10 @@ static int grid_init() {
 static bool grid_uninstall() {
     ModeFile::remove();
     nh_delete_file(MENU_PATH);
-    nh_delete_file(NICKELGRID_DIR "/LICENSE");
-    nh_delete_file(NICKELGRID_DIR "/LICENSE-NickelHook");
+    for (const char *file : {"/icons/large.png", "/icons/compact.png", "/icons/original.png", "/icons/lucide.txt",
+                             "/LICENSE", "/LICENSE-NickelHook"})
+        nh_delete_file(qPrintable(QString(NICKELGRID_DIR) + file));
+    nh_delete_dir(NICKELGRID_DIR "/icons");
     nh_delete_dir(NICKELGRID_DIR);
     return true;
 }
