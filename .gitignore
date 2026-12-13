@@ -1,0 +1,5 @@
+*.o
+*.moc
+*.so
+*.tgz
+NickelHook/nhplugin.json

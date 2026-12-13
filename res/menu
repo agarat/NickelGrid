@@ -1,0 +1,9 @@
+# NickelGrid: choose the library view from the "..." menu in My Books. Needs NickelMenu.
+# You can rename the labels, but updating NickelGrid overwrites this file.
+
+menu_item:library:6 large covers:cmd_output:800:quiet:echo large > /mnt/onboard/.adds/NickelGrid/view
+chain_success:nickel_open:library:library
+menu_item:library:12 covers:cmd_output:800:quiet:echo compact > /mnt/onboard/.adds/NickelGrid/view
+chain_success:nickel_open:library:library
+menu_item:library:Original view:cmd_output:800:quiet:echo original > /mnt/onboard/.adds/NickelGrid/view
+chain_success:nickel_open:library:library
